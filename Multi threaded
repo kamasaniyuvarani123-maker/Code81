@@ -1,0 +1,15 @@
+#include <stdio.h>
+#include <pthread.h>
+void *hello(void *arg) {
+    printf("Hello, World! from thread %ld\n", (long)arg);
+    return NULL;
+}
+int main(void) {
+    pthread_t t1, t2;
+    long id1 = 1, id2 = 2;
+    pthread_create(&t1, NULL, hello, (void *)id1);
+    pthread_create(&t2, NULL, hello, (void *)id2);
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+     return 0;
+}
